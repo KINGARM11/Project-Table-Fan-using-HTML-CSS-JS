@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body{
+            background-color: #8ee3ff;
+        }
+        .bottom {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: black;
+            margin-left: 676px;
+            margin-top: -197px;
+            position: absolute;
+        }
+
+        .line1 {
+            width: 200px;
+            height: 1px;
+            border: 2px solid black;
+            margin-left: 584px;
+            margin-top: -184px;
+            position: absolute;
+            transform: rotate(135deg);
+            background-color: black;
+        }
+
+        .line2 {
+            width: 200px;
+            height: 1px;
+            border: 2px solid black;
+            margin-left: 584px;
+            margin-top: -184px;
+            position: absolute;
+            transform: rotate(45deg);
+            background-color: black;
+        }
+
+        .main {
+            width: 370px;
+            height: 5px;
+            border: 2px solid black;
+            margin-left: 500px;
+            transform: rotate(90deg);
+            margin-top: 363px;
+            background-color: black;
+        }
+
+        @keyframes lines {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #start {
+            background-color: rgb(0, 0, 255);
+            color: white;
+            font-size: 45px; 
+            margin-left: 303px;
+            margin-top: -9px;
+            position: absolute;
+            width: 244px;
+            border-radius: 10px;
+            height: 100px;
+            box-shadow: -2px -2px 21px 19px;
+            font-weight: bolder;
+        }
+        
+        #start:hover {
+            background-color: rgb(105, 255, 130);
+            color: rgb(0, 0, 0);
+            cursor: pointer;
+        } 
+
+        h1 {
+            position: absolute;
+            position: absolute;
+            color: red;
+            margin-top: -364px;
+            font-size: 50px;
+            margin-left: 547px;
+            text-decoration: underline;
+            font-family: arial;
+        }
+
+        .surface {
+            border-radius: 39px;
+            background-color: black;
+            position: absolute;
+            margin-left: 589px;
+            margin-top: 116px;
+            font-size: 56px;
+            width: 200px;
+            height: 110px;
+        }
+
+        .surface2 {
+            border: 5px solid black;
+            position: absolute;
+            margin-left: 584px;
+            margin-top: -285px;
+            width: 198px;
+            height: 200px;
+            border-radius: 50%;
+        }
+
+        .custom-success-icon .swal2-success-line-tip,
+        .custom-success-icon .swal2-success-line-long {
+            background-color: darkgreen !important;
+        }
+
+        .custom-success-icon .swal2-success-ring {
+            border-color: darkgreen !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>TABLE FAN</h1>
+    <div class="line1"></div>
+    <div class="line2"></div>
+    <div class="bottom"></div>
+    <div class="surface"> </div>
+    <div class="surface2"></div>
+    <div class="main"></div>
+    <button id="start" onclick="starts()">Start</button>
+
+    <script>
+        function starts() {
+            let l1 = document.querySelector(".line1");
+            let l2 = document.querySelector(".line2");
+            if (l1.style.animation !== "none" && l1.style.animation !== "") {
+                l1.style.animation = "none";
+                l2.style.animation = "none";
+                Swal.fire({
+                    title: 'Fan Stopped',
+                    text: '',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    customClass: {
+                        icon: 'custom-success-icon'
+
+                    }
+                });
+                
+            let but=document.getElementById("start").innerHTML="Start";
+
+            }
+            else {
+                l1.style.animation = "lines 0.1s linear infinite";
+                l2.style.animation = "lines 0.1s linear infinite";
+                Swal.fire({
+                    title: 'Fan Started',
+                    text: '',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    customClass: {
+                        icon: 'custom-success-icon'
+
+                    }
+                });
+                let but=document.getElementById("start").innerHTML="Stop";
+
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
